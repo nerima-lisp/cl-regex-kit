@@ -1,0 +1,45 @@
+#+TITLE: Getting started
+* Install
+** With Nix
+#+begin_src nix
+# flake.nix
+inputs.cl-regex-kit = {
+  url = "github:nerima-lisp/cl-regex-kit/v2.2.0";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+#+end_src
+
+Pin a release tag; do not follow the default branch.
+
+** Without Nix
+Put the repository where ASDF can find it (for example under =~/quicklisp/local-projects/= or on =asdf:*central-registry*=) and load it:
+
+#+begin_src lisp
+(asdf:load-system "cl-regex-kit")
+#+end_src
+
+The library depends on =cl-parser-kit= and =cl-concurrent-kit= at runtime. The test system additionally uses [[https://github.com/nerima-lisp/cl-weave][cl-weave]] and the CLI system requires [[https://github.com/nerima-lisp/cl-cli][cl-cli]].
+
+* Quick start
+#+begin_src lisp
+(asdf:load-system "cl-regex-kit")
+
+(defparameter *pattern* (cl-regex-kit:compile-regex "a.c"))
+(cl-regex-kit:scan *pattern* "xx abc yy")
+;; => a MATCH-RESULT spanning "abc"
+
+;; Or, for a pattern used only once:
+(cl-regex-kit:match "a.c" "abc")
+#+end_src
+
+#+begin_note Supported syntax
+The public API supports literals, alternation, named groups, greedy and lazy repetition, character classes, escapes, inline flags, and line, absolute, and word-boundary anchors. See the [[file:project/roadmap.org][Roadmap]] for the exact scope and intentional exclusions.
+
+#+end_note
+* Reading a match
+#+begin_src lisp
+(let ((m (cl-regex-kit:scan *pattern* text)))
+  (when m
+    (cl-regex-kit:match-string m text)                 ; the whole match
+    (cl-regex-kit:match-group-string m 1 text)))        ; capture group 1
+#+end_src

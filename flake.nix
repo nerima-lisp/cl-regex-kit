@@ -17,12 +17,18 @@
     #
     # The org flake preset. Everything this file used to spell out by hand --
     # the `.asd` version extraction, `forAllSystems`, the treefmt eval wired to
-    # both `formatter` and `checks.formatting`, the mkdocs package plus its
+    # both `formatter` and `checks.formatting`, the orgsite docs package plus its
     # check, the run-tests.lisp gate with its timeout, the `apps.test`/
     # `apps.default` pair, and the devShell -- is one `mkPackageFlake` call
     # below.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -94,6 +100,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-json-kit,
       cl-codec-kit,
@@ -113,7 +120,7 @@
       # -- comes from this one list, so leaving aarch64-darwin out takes `nix
       # build` and `nix develop` off the development machine as well. That trade
       # was made on 2026-08-01 and reverted on 2026-08-02; aarch64-darwin carries
-      # no CI gate, which PACKAGE_STANDARD.md's "systems" section accepts
+      # no CI gate, which PACKAGE_STANDARD.org's "systems" section accepts
       # explicitly. aarch64-linux and x86_64-darwin are nobody's verification and
       # are not declared.
       systems = [
@@ -282,23 +289,15 @@
       timeoutSeconds = 120;
       killAfterSeconds = 30;
 
-      # Rooted at the repository so mkdocs.yml's relative paths resolve the
-      # same way they do when run by hand. `mkDocsSite` builds with --strict,
-      # so a broken link or a page missing from the nav fails the build.
-      docs = {
-        root = ./.;
-        fileset = lib.fileset.unions [
-          ./docs/mkdocs.yml
-          ./docs/src
-        ];
-        mkdocsYmlName = "docs/mkdocs.yml";
-      };
+      # orgsite validates links and navigation in the checks.docs gate.
+      docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       # One treefmt evaluation drives `nix fmt` and the `checks.formatting`
       # gate, so the formatter and the CI gate can never disagree about what
       # "formatted" means. Scope stays Nix-only: nixfmt (RFC-style) is a
       # zero-footgun, low-diff formatter, whereas a YAML formatter mangles the
-      # GitHub Actions `on:` key and reformatting Markdown would churn the
+      # GitHub Actions `on:` key and reformatting Org would churn the
       # whole docs tree.
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 

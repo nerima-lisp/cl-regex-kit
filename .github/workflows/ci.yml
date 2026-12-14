@@ -38,7 +38,7 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       # Runs the SBCL test suite (checks.default), the treefmt formatting gate
-      # (checks.formatting), and the mkdocs --strict build (checks.docs).
+      # (checks.formatting), and the orgsite docs build (checks.docs).
       # --keep-going: without it, Nix cancels every other in-flight check as
       # soon as any one fails, so one broken check (e.g. checks.benchmark)
       # hides whether the test suite itself passed. This still exits

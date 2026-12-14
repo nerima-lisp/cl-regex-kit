@@ -1,0 +1,18 @@
+#+TITLE: cl-regex-kit
+#+DESCRIPTION: A from-scratch Common Lisp regular expression engine with a Thompson NFA/Pike VM for regular patterns and a bounded AST executor for advanced constructs
+#+SITE_URL: https://nerima-lisp.github.io/cl-regex-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-regex-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core Concepts]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/conditions.org][Conditions]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+  - [[file:src/reference/benchmarks.org][Benchmarks]]
+- Project
+  - [[file:src/project/development.org][Development]]
+  - [[file:src/project/roadmap.org][Roadmap]]
