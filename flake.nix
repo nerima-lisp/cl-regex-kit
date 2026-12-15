@@ -33,22 +33,22 @@
     };
 
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-json-kit = {
-      url = "github:nerima-lisp/cl-json-kit/v1.2.0";
+      url = "github:nerima-lisp/cl-json-kit/v1.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-codec-kit = {
-      url = "github:nerima-lisp/cl-codec-kit/v0.5.0";
+      url = "github:nerima-lisp/cl-codec-kit/v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-prolog-kit = {
-      url = "github:nerima-lisp/cl-prolog-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -63,14 +63,14 @@
     # `cl-regex-kit/test` -- see `lispDependencies` below and
     # `cl-regex-kit.asd`'s `:depends-on`.
     cl-parser-kit = {
-      url = "github:nerima-lisp/cl-parser-kit/v1.1.1";
+      url = "github:nerima-lisp/cl-parser-kit/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Regex-set compilation now uses cl-concurrent-kit for bounded parallel
     # compilation of independent member regexes before the merge pass.
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -78,14 +78,14 @@
     # executable -- depends on it directly for argument parsing, with no
     # adapter layer.
     cl-cli = {
-      url = "github:nerima-lisp/cl-cli/v1.3.0";
+      url = "github:nerima-lisp/cl-cli/v1.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # This repository already carries paredit.toml, so the dev shell should
     # expose the org's formatter/linter instead of requiring ad-hoc installs.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
